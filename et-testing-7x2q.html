@@ -64,7 +64,7 @@ const URL_ = 'https://notification-backend-ee9o.onrender.com/health';
 const EVERY = 5 * 60; // seconds; Render sleeps after 15 min idle
 // ponytail: client-side PIN only hides the page from casual visitors; anyone
 // reading the source can bypass it. Fine: /health is public anyway.
-const PIN_HASH = '9aec25da37c5143655198925302a995797eeef538933800b67b87c48de7ad120'; // sha256("1962")
+const PIN_HASH = '777abbc10ddf9551bf53465886aa3735ae687df3c3bacf08fa300736422cc21b'; // sha256 of the PIN
 
 const $ = id => document.getElementById(id);
 // Countdown uses the real clock: Chrome slows background-tab timers to once a
