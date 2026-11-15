@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Delete Your Account &amp; Data — Buddi</title>
+<meta name="description" content="How to delete your Buddi account and the data linked to it." />
+<link rel="icon" href="assets/icon.png" />
+<style>
+  :root{--cream:#FFF7E8;--peach:#FFD6B0;--saffron:#F28C28;--ink:#2A1A0E;
+        --indigo-dk:#4A42D9;--paper:#FFFDF8;--line:#E8DCC8;--muted:#7A6652}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);line-height:1.7;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line);background:rgba(255,247,232,.9);
+    padding-top:env(safe-area-inset-top,0px)}
+  .bar{display:flex;align-items:center;gap:12px;padding:12px 0}
+  .bar img{height:40px;width:auto;display:block}
+  .bar a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+  main{padding:44px 0 64px}
+  h1{font-size:clamp(28px,4.6vw,40px);letter-spacing:-1.1px;margin:0 0 8px;font-weight:800}
+  .updated{color:var(--muted);font-size:14px;margin:0 0 32px}
+  h2{font-size:19px;letter-spacing:-.3px;margin:34px 0 8px;font-weight:800}
+  p,li{font-size:15.5px}
+  a{color:var(--indigo-dk)}
+  ul{padding-left:22px}
+  .box{background:var(--paper);border:1px solid var(--line);border-radius:16px;
+    padding:20px 22px;margin:22px 0}
+  .box.warn{border-color:var(--saffron);background:#FFF6EA}
+  .box h3{margin:0 0 8px;font-size:16px}
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0}
+  ol.steps li{counter-increment:s;position:relative;padding:8px 0 8px 38px}
+  ol.steps li::before{content:counter(s);position:absolute;left:0;top:8px;
+    width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--cream);
+    font-size:13px;font-weight:800;display:grid;place-items:center}
+  footer{border-top:1px solid var(--line);padding:26px 0 calc(30px + env(safe-area-inset-bottom,0px));
+    font-size:14px;color:var(--muted)}
+  footer a{color:var(--indigo-dk)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <img src="assets/logo.png" alt="" />
+    <a href="index.html">← Buddi</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Delete Your Account &amp; Data</h1>
+  <p class="updated">Buddi (formerly Daily Expense Tracker) · <code>in.dailyexpensetracker.app</code> · developer: Gaurav Thakur</p>
+
+  <p>This page explains how to delete your <strong>Buddi</strong> account and the data associated with it.</p>
+
+  <div class="box">
+    <h3>Option 1 — Delete from within the app (fastest)</h3>
+    <ol class="steps">
+      <li>Open Buddi.</li>
+      <li>Go to <strong>Profile → Delete Account</strong>.</li>
+      <li>Confirm. Your account and its data are removed immediately.</li>
+    </ol>
+  </div>
+
+  <div class="box">
+    <h3>Option 2 — Request deletion by email</h3>
+    <p style="margin:0">If you cannot access the app, email
+    <a href="mailto:automationbuddy1k@gmail.com?subject=Delete%20my%20Buddi%20account">automationbuddy1k@gmail.com</a>
+    from the email address registered to your account, with the subject
+    “Delete my account”. We will delete it within <strong>7 days</strong>.</p>
+  </div>
+
+  <h2>What is deleted</h2>
+  <ul>
+    <li>Your account profile stored on our servers: <strong>name, email address, and phone number</strong>.</li>
+    <li>Any <strong>split bills, group splits, and chat messages</strong> you created, plus your device push tokens (removed automatically).</li>
+    <li>All <strong>on-device data</strong> (transactions, budgets, invoices, notes) is stored only on your phone and is removed when you delete your account in-app or uninstall the app.</li>
+  </ul>
+
+  <h2>What is kept</h2>
+  <ul>
+    <li>We keep no personal profile data after deletion. Minimal transactional logs required by law or for fraud prevention may be retained for up to <strong>90 days</strong>, then permanently removed.</li>
+    <li>Messages you sent inside a shared split/group may remain visible to the other participants of that split, as they are part of their conversation.</li>
+  </ul>
+
+  <h2>Contact</h2>
+  <p>Questions about deletion? Email
+    <a href="mailto:automationbuddy1k@gmail.com">automationbuddy1k@gmail.com</a>.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="index.html">Home</a> ·
+    <a href="privacy_policy.html">Privacy policy</a> ·
+    <a href="terms_and_conditions.html">Terms &amp; conditions</a>
+    <p style="margin:10px 0 0">© 2026 Buddi</p>
+  </div>
+</footer>
+
+</body>
+</html>

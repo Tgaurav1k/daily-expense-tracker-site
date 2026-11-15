@@ -1,50 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Terms &amp; Conditions — Daily Expense Tracker</title>
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 760px;
-      margin: 40px auto;
-      padding: 0 20px;
-      color: #222;
-      line-height: 1.6;
-    }
-    h1 { color: #6C63FF; margin-bottom: 4px; }
-    h2 { color: #333; margin-top: 32px; }
-    .muted { color: #666; font-size: 14px; }
-    code { background: #f3f3f7; padding: 2px 6px; border-radius: 4px; }
-    a { color: #6C63FF; }
-    ul { padding-left: 1.25rem; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Terms &amp; Conditions — Buddi</title>
+<meta name="description" content="The terms for using the Buddi app." />
+<link rel="icon" href="assets/icon.png" />
+<style>
+  :root{--cream:#FFF7E8;--peach:#FFD6B0;--saffron:#F28C28;--ink:#2A1A0E;
+        --indigo-dk:#4A42D9;--paper:#FFFDF8;--line:#E8DCC8;--muted:#7A6652}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);line-height:1.7;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line);background:rgba(255,247,232,.9);
+    padding-top:env(safe-area-inset-top,0px)}
+  .bar{display:flex;align-items:center;gap:12px;padding:12px 0}
+  .bar img{height:40px;width:auto;display:block}
+  .bar a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+  main{padding:44px 0 64px}
+  h1{font-size:clamp(28px,4.6vw,40px);letter-spacing:-1.1px;margin:0 0 8px;font-weight:800}
+  .updated{color:var(--muted);font-size:14px;margin:0 0 32px}
+  h2{font-size:19px;letter-spacing:-.3px;margin:34px 0 8px;font-weight:800}
+  p,li{font-size:15.5px}
+  a{color:var(--indigo-dk)}
+  ul{padding-left:22px}
+  .box{background:var(--paper);border:1px solid var(--line);border-radius:16px;
+    padding:20px 22px;margin:22px 0}
+  .box.warn{border-color:var(--saffron);background:#FFF6EA}
+  .box h3{margin:0 0 8px;font-size:16px}
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0}
+  ol.steps li{counter-increment:s;position:relative;padding:8px 0 8px 38px}
+  ol.steps li::before{content:counter(s);position:absolute;left:0;top:8px;
+    width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--cream);
+    font-size:13px;font-weight:800;display:grid;place-items:center}
+  footer{border-top:1px solid var(--line);padding:26px 0 calc(30px + env(safe-area-inset-bottom,0px));
+    font-size:14px;color:var(--muted)}
+  footer a{color:var(--indigo-dk)}
+  .muted{color:var(--muted);font-size:14px;margin:0 0 28px}
+  h1{color:var(--ink)}
+  h3{font-size:16px;margin:24px 0 6px;font-weight:800}
+  code{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13.5px}
+  table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--paper)}
+</style>
 </head>
 <body>
 
+<header>
+  <div class="wrap bar">
+    <img src="assets/logo.png" alt="" />
+    <a href="index.html">← Buddi</a>
+  </div>
+</header>
+
+<main class="wrap">
 <h1>Terms &amp; Conditions</h1>
-<p class="muted">Daily Expense Tracker &middot; Last updated: 6 July 2026</p>
+<p class="muted">Buddi (formerly Daily Expense Tracker) &middot; Last updated: 10 August 2026</p>
 
 <p>
   These Terms &amp; Conditions ("Terms") govern your use of the
-  <strong>Daily Expense Tracker</strong> mobile application (package
+  <strong>Buddi</strong> (formerly Daily Expense Tracker) mobile application (package
   <code>in.dailyexpensetracker.app</code>, the "App"). By installing or using the
   App you agree to these Terms and to our
-  <a href="privacy_policy.html">Privacy Policy</a>. If you do not agree, please do
+  <a href="/privacy">Privacy Policy</a>. If you do not agree, please do
   not use the App.
 </p>
 
 <h2>1. What the App does</h2>
 <ul>
   <li><strong>Automatic expense tracking (optional):</strong> with your explicit
-  permission (Notification Access), the App reads <strong>only payment /
-  transaction notifications</strong> from banking and UPI apps on an allowlist
-  (e.g. Google Pay, PhonePe, Paytm, BHIM, SBI, HDFC, ICICI, Axis, Amazon Pay) and,
-  if installed, Truecaller smart-SMS summary cards, to record your expenses. The
-  App does <strong>not</strong> read your SMS inbox, chats, OTPs, or notifications
-  from other apps, and does <strong>not</strong> use the READ_SMS / RECEIVE_SMS
-  permissions. This feature is optional — the App works without it.</li>
+  permission (Notification Access), the App filters notifications on your device
+  and processes only payment-related
+  notifications for automatic expense detection. Notification content is
+  processed locally. This feature is optional — the App works without it.</li>
   <li><strong>Manual and assisted entry:</strong> add expenses by hand, from a
   payment screenshot (on-device OCR), or by importing a bank-statement PDF.</li>
   <li><strong>Budgeting &amp; analytics:</strong> monthly budgets, per-category
@@ -69,7 +100,7 @@
   device and are not uploaded to our servers. Your account details and any shared
   bills / group splits and their chat messages are stored on our backend so that
   the participants you choose can see them. Our handling of data is described in the
-  <a href="privacy_policy.html">Privacy Policy</a>. You can delete your account and
+  <a href="/privacy">Privacy Policy</a>. You can delete your account and
   data at any time from <em>Profile &rarr; Delete Account</em>.
 </p>
 
@@ -126,6 +157,16 @@
   Questions about these Terms? Email:<br />
   <a href="mailto:automationbuddy1k@gmail.com">automationbuddy1k@gmail.com</a>
 </p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="index.html">Home</a> ·
+    <a href="privacy_policy.html">Privacy policy</a> ·
+    <a href="terms_and_conditions.html">Terms &amp; conditions</a>
+    <p style="margin:10px 0 0">© 2026 Buddi</p>
+  </div>
+</footer>
 
 </body>
 </html>

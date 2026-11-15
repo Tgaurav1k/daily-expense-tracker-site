@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Expense Tracker Testing</title>
+<style>
+  :root {
+    --bg:#F7F0E6; --card:#FFFFFF; --ink:#1C1A24; --muted:#6F6A7D; --line:#E7DED0;
+    --violet:#6C63FF; --ok:#1F9D55; --bad:#D64545; --wait:#C98A12;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif; }
+  main { max-width:440px; margin:0 auto; padding:24px 16px; }
+  h1 { font-size:20px; margin:0 0 16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:16px; }
+  .status { font-size:22px; font-weight:700; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); } .wait { color:var(--wait); }
+  .muted { color:var(--muted); font-size:14px; }
+  .timer { font-size:44px; font-weight:700; font-variant-numeric:tabular-nums; text-align:center; }
+  button { width:100%; padding:14px; border:0; border-radius:12px; background:var(--violet);
+    color:#fff; font:inherit; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.6; }
+  input { width:100%; padding:14px; font-size:24px; text-align:center; letter-spacing:8px;
+    border:1px solid var(--line); border-radius:12px; margin-bottom:12px; }
+  ol { margin:0; padding-left:20px; font-size:14px; max-height:240px; overflow:auto; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Expense Tracker Testing</h1>
+
+  <form class="card" id="lock">
+    <label for="pin" class="muted">Enter PIN</label>
+    <input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" autofocus />
+    <button>Unlock</button>
+    <p class="muted bad" id="pinErr" hidden>Wrong PIN</p>
+  </form>
+
+  <div id="app" hidden>
+    <div class="card">
+      <div class="status wait" id="status">Not pinged yet</div>
+      <div class="muted" id="detail">&nbsp;</div>
+    </div>
+    <div class="card">
+      <div class="muted" style="text-align:center">Next ping in</div>
+      <div class="timer" id="timer">5:00</div>
+      <button id="now">Ping now</button>
+    </div>
+    <div class="card">
+      <div class="muted" style="margin-bottom:8px">Log (this session)</div>
+      <ol id="log" reversed></ol>
+    </div>
+    <p class="muted">Keeps pinging only while this page is open and on screen.
+      Phones pause it when the screen is off.</p>
+  </div>
+</main>
+
+<script>
+const URL_ = 'https://notification-backend-ee9o.onrender.com/health';
+const EVERY = 5 * 60; // seconds; Render sleeps after 15 min idle
+// ponytail: client-side PIN only hides the page from casual visitors; anyone
+// reading the source can bypass it. Fine: /health is public anyway.
+const PIN_HASH = '9aec25da37c5143655198925302a995797eeef538933800b67b87c48de7ad120'; // sha256("1962")
+
+const $ = id => document.getElementById(id);
+// Countdown uses the real clock: Chrome slows background-tab timers to once a
+// minute, so counting ticks would stretch 5 min into hours.
+let nextAt = 0, busy = false, started = false;
+
+async function sha256(s) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function remembered() { try { return localStorage.getItem('etPin') === PIN_HASH; } catch { return false; } }
+
+$('lock').onsubmit = async e => {
+  e.preventDefault();
+  const h = await sha256($('pin').value);
+  if (h !== PIN_HASH) { $('pinErr').hidden = false; $('pin').value = ''; return; }
+  try { localStorage.setItem('etPin', h); } catch {}
+  unlock();
+};
+
+function unlock() {
+  $('lock').hidden = true; $('app').hidden = false;
+  if (started) return;
+  started = true;
+  ping();
+  setInterval(tick, 1000);
+}
+
+function tick() {
+  if (busy) return;
+  const left = Math.max(0, Math.ceil((nextAt - Date.now()) / 1000));
+  if (left === 0) return ping();
+  $('timer').textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+}
+
+function show(cls, status, detail) {
+  $('status').className = 'status ' + cls;
+  $('status').textContent = status;
+  $('detail').textContent = detail;
+  const li = document.createElement('li');
+  li.textContent = new Date().toLocaleTimeString() + ' · ' + status + ' · ' + detail;
+  $('log').prepend(li);
+  while ($('log').children.length > 50) $('log').lastChild.remove();
+}
+
+async function ping() {
+  if (busy) return;
+  busy = true; $('now').disabled = true;
+  $('status').className = 'status wait'; $('status').textContent = 'Pinging… (cold start can take ~50s)';
+  const t0 = performance.now();
+  try {
+    // 70s covers a Render cold start.
+    const res = await fetch(URL_, { cache: 'no-store', signal: AbortSignal.timeout(70000) });
+    const ms = Math.round(performance.now() - t0);
+    const body = await res.json().catch(() => null);
+    if (res.ok && body && body.ok) show('ok', '✅ Server awake', ms + ' ms · replied ' + JSON.stringify(body));
+    else show('bad', '❌ Bad reply', 'HTTP ' + res.status + ' · ' + ms + ' ms');
+  } catch (err) {
+    show('bad', '❌ No reply', err.name === 'TimeoutError' ? 'timed out after 70s' : 'network/CORS error');
+  }
+  nextAt = Date.now() + EVERY * 1000; busy = false; $('now').disabled = false;
+}
+
+$('now').onclick = ping;
+
+// Phones freeze background tabs; ping right away when you come back if it's overdue.
+document.addEventListener('visibilitychange', () => {
+  if (started && !document.hidden && Date.now() >= nextAt) ping();
+});
+
+if (remembered()) unlock();
+</script>
+</body>
+</html>
