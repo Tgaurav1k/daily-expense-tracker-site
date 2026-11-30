@@ -44,10 +44,11 @@
     <div class="card">
       <div class="status wait" id="status">Not pinged yet</div>
       <div class="muted" id="detail">&nbsp;</div>
+      <div class="status wait" id="db" style="margin-top:12px">Database: not checked yet</div>
     </div>
     <div class="card">
       <div class="muted" style="text-align:center">Next ping in</div>
-      <div class="timer" id="timer">5:00</div>
+      <div class="timer" id="timer">10:00</div>
       <button id="now">Ping now</button>
     </div>
     <div class="card">
@@ -61,7 +62,7 @@
 
 <script>
 const URL_ = 'https://notification-backend-ee9o.onrender.com/health';
-const EVERY = 5 * 60; // seconds; Render sleeps after 15 min idle
+const EVERY = 10 * 60; // seconds; Render sleeps after 15 min idle
 // ponytail: client-side PIN only hides the page from casual visitors; anyone
 // reading the source can bypass it. Fine: /health is public anyway.
 const PIN_HASH = '777abbc10ddf9551bf53465886aa3735ae687df3c3bacf08fa300736422cc21b'; // sha256 of the PIN
@@ -111,6 +112,15 @@ function show(cls, status, detail) {
   while ($('log').children.length > 50) $('log').lastChild.remove();
 }
 
+// /health runs SELECT 1 on the Supabase database, so each ping keeps it in use.
+function showDb(state, ms) {
+  const ok = state === 'ok';
+  $('db').className = 'status ' + (ok ? 'ok' : 'bad');
+  $('db').textContent = ok ? '✅ Database awake · ' + ms + ' ms'
+    : state === 'down' ? '❌ Database not answering' : '❌ Database: no answer (server unreachable)';
+  $('log').firstChild.textContent += ' · db ' + (state || 'unknown');
+}
+
 async function ping() {
   if (busy) return;
   busy = true; $('now').disabled = true;
@@ -123,8 +133,10 @@ async function ping() {
     const body = await res.json().catch(() => null);
     if (res.ok && body && body.ok) show('ok', '✅ Server awake', ms + ' ms · replied ' + JSON.stringify(body));
     else show('bad', '❌ Bad reply', 'HTTP ' + res.status + ' · ' + ms + ' ms');
+    showDb(body && body.db, body && body.dbMs);
   } catch (err) {
     show('bad', '❌ No reply', err.name === 'TimeoutError' ? 'timed out after 70s' : 'network/CORS error');
+    showDb(null);
   }
   nextAt = Date.now() + EVERY * 1000; busy = false; $('now').disabled = false;
 }
