@@ -1,11 +1,12 @@
 {
-  "cleanUrls": true,
+  "cleanUrls": false,
   "headers": [
     { "source": "/et-testing-7x2q", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
   ],
   "rewrites": [
-    { "source": "/privacy", "destination": "/privacy_policy" },
-    { "source": "/terms", "destination": "/terms_and_conditions" },
-    { "source": "/refund", "destination": "/refund_policy" }
+    { "source": "/privacy", "destination": "/privacy_policy.html" },
+    { "source": "/terms", "destination": "/terms_and_conditions.html" },
+    { "source": "/refund", "destination": "/refund_policy.html" },
+    { "source": "/:page([A-Za-z0-9_-]+)", "destination": "/:page.html" }
   ]
 }
