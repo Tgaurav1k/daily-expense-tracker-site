@@ -58,7 +58,7 @@
 
 <main class="wrap">
 <h1>Privacy Policy</h1>
-<p class="muted">Buddi (formerly Daily Expense Tracker) &middot; Last updated: 29 October 2026</p>
+<p class="muted">Buddi (formerly Daily Expense Tracker) &middot; Last updated: 5 December 2026</p>
 
 <p>
   This Privacy Policy explains how the <strong>Buddi</strong> (formerly Daily Expense Tracker) mobile
@@ -71,7 +71,7 @@
 <ul>
   <li>Your <strong>transactions, budgets, invoices, day notes, per-transaction notes, and analytics</strong> are stored <strong>on your device</strong> in a local database. We do not upload your personal ledger to our servers.</li>
   <li>With your permission, the app may read payment-related notifications shown by apps on your device. Notification content is processed locally and is not uploaded to our servers.</li>
-  <li>When you sign in, we store your <strong>name, email, and phone number</strong> on our secure backend so we can verify your account and power shared bill features.</li>
+  <li>When you sign in, we store your <strong>name and email</strong> on our secure backend so we can verify your account. Your phone number is optional: we ask for it only when you use shared bill features.</li>
   <li><strong>Split bills, group splits (trips/parties), and their chat messages</strong> are stored on our backend so the other participants can see them.</li>
   <li>We do not sell your data. Google AdMob may collect advertising identifiers when ads are shown.</li>
 </ul>
@@ -80,7 +80,10 @@
 
 <h3>2.1 Information you provide</h3>
 <ul>
-  <li><strong>Name, email address, phone number</strong> — entered at sign-up. Sent to our backend for account verification (one-time email OTP) and for matching shared bills by phone number. A copy of your profile is also stored locally on your device.</li>
+  <li><strong>Name, email address</strong> — entered at sign-up, or received from Google when you choose <em>Continue with Google</em>. With Google sign-in we receive only your name, email address, and a sign-in token that our server checks with Google to confirm it is you; we never see your Google password or any other Google data. Sent to our backend for account verification.</li>
+  <li><strong>Phone number (optional)</strong> — asked for when you first create a split, group, or family budget, or added from your profile. Sent to our backend for matching shared bills by phone number. A copy of your profile is also stored locally on your device.</li>
+  <li><strong>Backup</strong> — <em>Profile &rarr; Backup my data</em> creates a password-protected PDF and saves it to your phone&rsquo;s Downloads folder. The file is not uploaded to us. To include your splits and group expenses, the app downloads your own copies of them from our backend.</li>
+  <li><strong>Premium purchases</strong> — Premium is sold through Google Play. Google handles the payment; we receive only the purchase details needed to confirm your subscription, never your card or bank details.</li>
   <li><strong>Profile photo</strong> (optional) — stored locally on your device only (base64 in the local database).</li>
   <li><strong>Transactions, budgets, recurring payments, invoices, day notes, per-transaction notes, custom categories</strong> — stored locally on your device only.</li>
   <li><strong>Split bills and split chat messages</strong> — when you create or join a split, the split title, amounts, member names, phone numbers, and 1:1 chat messages are stored on our backend so the participants can see them in their app.</li>
@@ -139,7 +142,7 @@
     on aggressive OEM devices.
   </li>
   <li>
-    <strong>Internet</strong> — account sign-in (OTP email), split &amp; group bill and chat
+    <strong>Internet</strong> — account sign-in (Google or one-time email code), split &amp; group bill and chat
     sync, real-time split / group notifications (Socket.IO), feedback email, and Google AdMob ads.
   </li>
 </ul>
@@ -157,11 +160,17 @@
     <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google&rsquo;s Privacy Policy</a>.
     You can limit ad personalization in your device&rsquo;s Ad Settings.
   </li>
+  <li>
+    <strong>Sign-in error reports</strong> &mdash; if Google sign-in fails, the app sends the
+    error code and error message to our backend so we can fix sign-in problems. These
+    reports do not include your password or the contents of your account.
+  </li>
 </ul>
 
 <h2>3. How we use information</h2>
 <ul>
-  <li>To verify your account via a one-time email code at sign-up.</li>
+  <li>To sign you in and verify your account, with Google sign-in or a one-time email code.</li>
+  <li>To confirm Premium purchases with Google Play.</li>
   <li>To populate your <strong>local</strong> ledger from notifications, screenshots, bank-statement imports, or manual entry.</li>
   <li>To sync split bills, group splits, and chat between the participants who share them.</li>
   <li>To deliver budget alerts, daily digests, and split / group notifications you have enabled.</li>
@@ -176,7 +185,7 @@
   local SQLite database.
 </p>
 <p>
-  <strong>On our servers:</strong> account credentials (email, name, phone); split-bill
+  <strong>On our servers:</strong> account details (email, name, and phone if you added it); Premium subscription status; split-bill
   records and split chat messages; group splits (name, budget, category, members, expenses)
   and group chat messages; and the in-app notification feed for split / group events.
   We do <strong>not</strong> store your personal transaction ledger on our servers.
@@ -199,6 +208,10 @@
   </li>
   <li>
     Google AdMob — advertising identifiers as described in Section 2.3.
+  </li>
+  <li>
+    Google &mdash; to verify your sign-in when you use <em>Continue with Google</em>, and
+    Google Play to process and confirm Premium purchases.
   </li>
   <li>
     Authorities — where required by applicable law.
