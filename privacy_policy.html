@@ -58,7 +58,7 @@
 
 <main class="wrap">
 <h1>Privacy Policy</h1>
-<p class="muted">Buddi (formerly Daily Expense Tracker) &middot; Last updated: 5 December 2026</p>
+<p class="muted">Buddi (formerly Daily Expense Tracker) &middot; Last updated: 13 December 2026</p>
 
 <p>
   This Privacy Policy explains how the <strong>Buddi</strong> (formerly Daily Expense Tracker) mobile
@@ -71,6 +71,7 @@
 <ul>
   <li>Your <strong>transactions, budgets, invoices, day notes, per-transaction notes, and analytics</strong> are stored <strong>on your device</strong> in a local database. We do not upload your personal ledger to our servers.</li>
   <li>With your permission, the app may read payment-related notifications shown by apps on your device. Notification content is processed locally and is not uploaded to our servers.</li>
+  <li>Bank SMS reading (India) starts only after you agree to the in-app notice and grant SMS permission. The app then reads payment messages from bank, card and UPI senders to add expenses on your device. SMS content is not sent to our servers, shared, sold, or used for ads.</li>
   <li>When you sign in, we store your <strong>name and email</strong> on our secure backend so we can verify your account. Your phone number is optional: we ask for it only when you use shared bill features.</li>
   <li><strong>Split bills, group splits (trips/parties), and their chat messages</strong> are stored on our backend so the other participants can see them.</li>
   <li>We do not sell your data. Google AdMob may collect advertising identifiers when ads are shown.</li>
@@ -104,8 +105,19 @@
     <strong>never transmitted to us or used for advertising</strong>. Notifications from
     messaging and social apps (WhatsApp, Telegram, Instagram, etc.) are ignored. You can
     use the app without this permission via manual entry and screenshot OCR. Revoke anytime
-    from the same Settings screen.
-    The app does not access your message inboxes, chats, or one-time-password messages.
+    from the same Settings screen. Notification Access does not read your chats.
+  </li>
+  <li>
+    <strong>Read SMS</strong> (<code>READ_SMS</code>) &mdash; only with your consent, in India.
+    After you see the in-app explanation (shown on first launch, and in <em>Menu &rarr; Read bank SMS</em>),
+    agree to it, and grant Android permission, the app scans recent inbox messages from business
+    senders (banks, card issuers and UPI services) to record completed payments. It uses the last
+    4 digits of the account or card number in those messages to group payments by account.
+    It skips messages from people, one-time passwords, offers, failed payments, and reminders.
+    Reading and storage happen on your phone; SMS content is never sent to our servers,
+    shared, sold, or used for ads. Turn reading off on the same screen, revoke permission
+    in Android Settings, or delete SMS-added expenses and their saved message text there.
+    The app still works without SMS access.
   </li>
   <li>
     <strong>Camera</strong> — used only when you choose to take a profile photo or capture a
@@ -171,7 +183,7 @@
 <ul>
   <li>To sign you in and verify your account, with Google sign-in or a one-time email code.</li>
   <li>To confirm Premium purchases with Google Play.</li>
-  <li>To populate your <strong>local</strong> ledger from notifications, screenshots, bank-statement imports, or manual entry.</li>
+  <li>To populate your <strong>local</strong> ledger from bank SMS (if you allow it), notifications, screenshots, bank-statement imports, or manual entry.</li>
   <li>To sync split bills, group splits, and chat between the participants who share them.</li>
   <li>To deliver budget alerts, daily digests, and split / group notifications you have enabled.</li>
   <li>To respond to and act on feedback you send us.</li>
@@ -182,7 +194,12 @@
 <p>
   <strong>On your device:</strong> transactions, budgets, recurring payments, invoices,
   day notes, per-transaction notes, profile photo, analytics, and most settings live in a
-  local SQLite database.
+  local SQLite database. Imported payment SMS text is kept locally with the
+  resulting transaction and in the local event archive until you delete the
+  SMS-added expenses and saved text, delete your account, or uninstall the app.
+  A password-protected backup PDF you choose to export can contain the SMS text
+  attached to saved transactions. Deleting data inside the app does not delete
+  backup files you already saved outside the app.
 </p>
 <p>
   <strong>On our servers:</strong> account details (email, name, and phone if you added it); Premium subscription status; split-bill
@@ -227,7 +244,8 @@
 
 <h2>7. Your choices</h2>
 <ul>
-  <li>Deny or revoke Android permissions (including Notification Access) from system settings.</li>
+  <li>Deny or revoke Android permissions (including Notification Access and Read SMS) from system settings.</li>
+  <li>Keep Read bank SMS off, turn it off later, or delete SMS-added expenses and saved message text from <em>Menu &rarr; Read bank SMS</em>.</li>
   <li>Turn Auto-detect OFF in Profile without revoking OS permission.</li>
   <li>Opt out of personalized ads in your device Ad Settings.</li>
   <li>Leave or delete a split / group to stop sharing that data with its participants.</li>
